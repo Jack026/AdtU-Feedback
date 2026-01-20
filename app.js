@@ -3,6 +3,9 @@
 // State Management
 let feedbackData = [];
 
+// Firebase Detection
+const USE_FIREBASE = typeof firebase !== 'undefined' && typeof db !== 'undefined';
+
 // DOM Elements
 const studentView = document.getElementById('studentView');
 const adminView = document.getElementById('adminView');
@@ -119,18 +122,22 @@ function toggleDeleteMode() {
 }
 
 // Delete Feedback Item
-function deleteFeedbackItem(feedbackId) {
+async function deleteFeedbackItem(feedbackId) {
     if (confirm('Are you sure you want to delete this feedback? This action cannot be undone.')) {
-        // Remove from array
-        feedbackData = feedbackData.filter(item => item.id !== feedbackId);
-
-        // Save to localStorage
-        saveFeedbackData();
-
-        // Update dashboard
-        updateAdminDashboard();
-
-        console.log(`Feedback ${feedbackId} deleted successfully`);
+        if (USE_FIREBASE) {
+            // Delete from Firebase
+            const success = await deleteFeedbackFromFirebase(feedbackId);
+            if (success) {
+                // Firebase listener will auto-update the dashboard
+                console.log(`Feedback ${feedbackId} deleted successfully`);
+            }
+        } else {
+            // Delete from localStorage
+            feedbackData = feedbackData.filter(item => item.id !== feedbackId);
+            saveFeedbackToLocalStorage();
+            updateAdminDashboard();
+            console.log(`Feedback ${feedbackId} deleted successfully`);
+        }
     }
 }
 
@@ -183,7 +190,7 @@ function containsProfanity(text) {
 }
 
 // Form Submission
-function handleFormSubmit(e) {
+async function handleFormSubmit(e) {
     e.preventDefault();
 
     let department = departmentSelect.value;
@@ -241,11 +248,8 @@ function handleFormSubmit(e) {
         })
     };
 
-    // Add to data array
-    feedbackData.push(feedbackObj);
-
-    // Save to localStorage
-    saveFeedbackData();
+    // Save to Firebase or localStorage
+    await saveFeedbackData(feedbackObj);
 
     // Hide error message
     hideErrorMessage();
@@ -271,12 +275,12 @@ function showSuccessMessage() {
     }, 3000);
 }
 
-// LocalStorage Operations
-function saveFeedbackData() {
+// LocalStorage Operations (Fallback)
+function saveFeedbackToLocalStorage() {
     localStorage.setItem('adtuFeedback', JSON.stringify(feedbackData));
 }
 
-function loadFeedbackData() {
+function loadFeedbackFromLocalStorage() {
     const stored = localStorage.getItem('adtuFeedback');
     if (stored) {
         try {
@@ -285,6 +289,90 @@ function loadFeedbackData() {
             console.error('Error loading feedback data:', e);
             feedbackData = [];
         }
+    }
+}
+
+// Firebase Operations
+async function saveFeedbackToFirebase(feedbackObj) {
+    try {
+        const docRef = await db.collection('feedback').add(feedbackObj);
+        console.log('✅ Feedback saved to Firebase with ID:', docRef.id);
+        return docRef.id;
+    } catch (error) {
+        console.error('❌ Error saving to Firebase:', error);
+        // Fallback to localStorage
+        feedbackData.push(feedbackObj);
+        saveFeedbackToLocalStorage();
+        throw error;
+    }
+}
+
+async function loadFeedbackFromFirebase() {
+    try {
+        const snapshot = await db.collection('feedback')
+            .orderBy('timestamp', 'desc')
+            .get();
+
+        feedbackData = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        console.log(`✅ Loaded ${feedbackData.length} feedback items from Firebase`);
+    } catch (error) {
+        console.error('❌ Error loading from Firebase:', error);
+        // Fallback to localStorage
+        loadFeedbackFromLocalStorage();
+    }
+}
+
+async function deleteFeedbackFromFirebase(feedbackId) {
+    try {
+        await db.collection('feedback').doc(feedbackId).delete();
+        console.log('✅ Feedback deleted from Firebase');
+        return true;
+    } catch (error) {
+        console.error('❌ Error deleting from Firebase:', error);
+        return false;
+    }
+}
+
+// Setup Real-Time Listener for Admin Dashboard
+function setupFirebaseListener() {
+    if (!USE_FIREBASE) return;
+
+    db.collection('feedback').onSnapshot((snapshot) => {
+        feedbackData = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        // Update admin dashboard if in admin view
+        if (adminView.classList.contains('active')) {
+            updateAdminDashboard();
+        }
+    }, (error) => {
+        console.error('❌ Firebase listener error:', error);
+    });
+}
+
+// Hybrid Save/Load Functions
+async function saveFeedbackData(feedbackObj) {
+    if (USE_FIREBASE) {
+        return await saveFeedbackToFirebase(feedbackObj);
+    } else {
+        feedbackData.push(feedbackObj);
+        saveFeedbackToLocalStorage();
+    }
+}
+
+async function loadFeedbackData() {
+    if (USE_FIREBASE) {
+        await loadFeedbackFromFirebase();
+        setupFirebaseListener(); // Enable real-time updates
+    } else {
+        loadFeedbackFromLocalStorage();
+        console.log('⚠️ Using localStorage (offline mode)');
     }
 }
 
