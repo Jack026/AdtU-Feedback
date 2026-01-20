@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Anonymous feedback system for Assam Down Town University students to share suggestions and concerns with their departments">
+    <meta name="keywords" content="AdtU feedback, Assam Down Town University, anonymous feedback, student suggestions">
+    <title>AdtU Feedback System - Anonymous Student Feedback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">📢</span>
+                    AdtU Voice
+                </h1>
+                <p class="tagline">Assam Down Town University - Your Voice Matters, Completely Anonymous</p>
+            </div>
+            <div class="view-toggle">
+                <button id="studentViewBtn" class="toggle-btn active">
+                    <span class="btn-icon">✍️</span>
+                    Submit Feedback
+                </button>
+                <button id="adminViewBtn" class="toggle-btn">
+                    <span class="btn-icon">📊</span>
+                    Students Voice
+                </button>
+            </div>
+        </header>
+
+        <!-- Student View -->
+        <div id="studentView" class="view active">
+            <div class="hero-section">
+                <h2 class="hero-title">Share Your Thoughts Anonymously</h2>
+                <p class="hero-description">Help us improve your Assam Down Town University experience. Your feedback is
+                    completely anonymous and will be reviewed by the administration to make meaningful improvements.</p>
+            </div>
+
+            <div class="feedback-card">
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="department">
+                            <span class="label-icon">🏛️</span>
+                            Faculty / Course
+                        </label>
+                        <select id="department" required>
+                            <option value="">Select your Faculty/course</option>
+
+                            <optgroup label="Faculty of Computer Technology">
+                                <option value="B.Tech Computer Science & Engineering">B.Tech Computer Science &
+                                    Engineering</option>
+                                <option value="B.Tech CSE (Data Science & AI)">B.Tech CSE (Data Science & AI)</option>
+                                <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer
+                                    Applications)</option>
+                                <option value="MCA (Master of Computer Applications)">MCA (Master of Computer
+                                    Applications)</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Engineering & Technology">
+                                <option value="B.Tech Civil Engineering">B.Tech Civil Engineering</option>
+                                <option value="B.Tech Mechanical Engineering">B.Tech Mechanical Engineering</option>
+                                <option value="B.Des (Bachelor of Design)">B.Des (Bachelor of Design)</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Paramedical Science">
+                                <option value="BPT (Physiotherapy)">BPT (Physiotherapy)</option>
+                                <option value="BMLT (Medical Laboratory Technology)">BMLT (Medical Laboratory
+                                    Technology)</option>
+                                <option value="B.Sc. Radiology & Advanced Imaging">B.Sc. Radiology & Advanced Imaging
+                                </option>
+                                <option value="B.Sc. Trauma, Emergency & Disaster Management">B.Sc. Trauma, Emergency &
+                                    Disaster Management</option>
+                                <option value="B.Sc. Operation Theatre Technology">B.Sc. Operation Theatre Technology
+                                </option>
+                                <option value="B.Sc. Dialysis Technology">B.Sc. Dialysis Technology</option>
+                                <option value="B.Sc. Optometry">B.Sc. Optometry</option>
+                                <option value="B.Sc. Critical & Intensive Care Technology">B.Sc. Critical & Intensive
+                                    Care Technology</option>
+                                <option value="MPT (Master of Physiotherapy)">MPT (Master of Physiotherapy)</option>
+                                <option value="M.Sc. Medical Laboratory Technology">M.Sc. Medical Laboratory Technology
+                                </option>
+                                <option value="M.Sc. Emergency & Critical Care">M.Sc. Emergency & Critical Care</option>
+                                <option value="M.Sc. Medical Imaging Technology">M.Sc. Medical Imaging Technology
+                                </option>
+                                <option value="Diploma in Medical Laboratory Technology">Diploma in Medical Laboratory
+                                    Technology</option>
+                                <option value="Diploma in Radio-Imaging Technology">Diploma in Radio-Imaging Technology
+                                </option>
+                                <option value="Diploma in Dialysis Technology">Diploma in Dialysis Technology</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Nursing">
+                                <option value="B.Sc. Nursing">B.Sc. Nursing</option>
+                                <option value="Post Basic B.Sc. Nursing">Post Basic B.Sc. Nursing</option>
+                                <option value="GNM (General Nursing Midwifery)">GNM (General Nursing Midwifery)</option>
+                                <option value="ANM (Auxiliary Nursing Midwifery)">ANM (Auxiliary Nursing Midwifery)
+                                </option>
+                                <option value="M.Sc. Nursing - Obstetrics & Gynaecology">M.Sc. Nursing - Obstetrics &
+                                    Gynaecology</option>
+                                <option value="M.Sc. Nursing - Child Health">M.Sc. Nursing - Child Health</option>
+                                <option value="M.Sc. Nursing - Medical-Surgical">M.Sc. Nursing - Medical-Surgical
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Science">
+                                <option value="B.Sc. Biotechnology">B.Sc. Biotechnology</option>
+                                <option value="B.Sc. Microbiology">B.Sc. Microbiology</option>
+                                <option value="B.Sc. Food, Nutrition & Dietetics">B.Sc. Food, Nutrition & Dietetics
+                                </option>
+                                <option value="B.Sc. Forensic Science">B.Sc. Forensic Science</option>
+                                <option value="M.Sc. Biotechnology">M.Sc. Biotechnology</option>
+                                <option value="M.Sc. Microbiology">M.Sc. Microbiology</option>
+                                <option value="M.Sc. Food, Nutrition & Dietetics">M.Sc. Food, Nutrition & Dietetics
+                                </option>
+                                <option value="M.Sc. Botany">M.Sc. Botany</option>
+                                <option value="M.Sc. Zoology">M.Sc. Zoology</option>
+                                <option value="M.Sc. Physics">M.Sc. Physics</option>
+                                <option value="M.Sc. Chemistry">M.Sc. Chemistry</option>
+                                <option value="M.Sc. Mathematics">M.Sc. Mathematics</option>
+                                <option value="M.Sc. Clinical Psychology">M.Sc. Clinical Psychology</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Pharmaceutical Science">
+                                <option value="B.Pharm">B.Pharm</option>
+                                <option value="Diploma in Pharmacy">Diploma in Pharmacy</option>
+                                <option value="M.Pharm - Quality Assurance">M.Pharm - Quality Assurance</option>
+                                <option value="M.Pharm - Pharmacology">M.Pharm - Pharmacology</option>
+                                <option value="M.Pharm - Pharmaceutics">M.Pharm - Pharmaceutics</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Commerce & Management">
+                                <option value="BBA (Bachelor of Business Administration)">BBA (Bachelor of Business
+                                    Administration)</option>
+                                <option value="MBA (Master of Business Administration)">MBA (Master of Business
+                                    Administration)</option>
+                                <option value="MBA - Healthcare Management">MBA - Healthcare Management</option>
+                                <option value="B.Com">B.Com</option>
+                                <option value="M.Com">M.Com</option>
+                                <option value="BHMCT (Hotel Management & Catering)">BHMCT (Hotel Management & Catering)
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Humanities & Social Science">
+                                <option value="B.A. Psychology">B.A. Psychology</option>
+                                <option value="B.A. Sociology">B.A. Sociology</option>
+                                <option value="B.A. Performing Arts">B.A. Performing Arts</option>
+                                <option value="B.A. (General)">B.A. (General)</option>
+                                <option value="BSW (Bachelor of Social Work)">BSW (Bachelor of Social Work)</option>
+                                <option value="MSW (Master of Social Work)">MSW (Master of Social Work)</option>
+                                <option value="M.A. Applied Psychology">M.A. Applied Psychology</option>
+                                <option value="M.A. Sociology">M.A. Sociology</option>
+                                <option value="M.A. English">M.A. English</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Agricultural Sciences & Technology">
+                                <option value="B.Sc. (Hons) Agriculture">B.Sc. (Hons) Agriculture</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Physiotherapy & Rehabilitation">
+                                <option value="BPT - Physiotherapy & Rehabilitation">BPT - Physiotherapy &
+                                    Rehabilitation</option>
+                                <option value="MPT - Physiotherapy & Rehabilitation">MPT - Physiotherapy &
+                                    Rehabilitation</option>
+                            </optgroup>
+
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <!-- Dynamic "Other" field -->
+                        <div id="otherFacultyField" class="other-field" style="display: none;">
+                            <input type="text" id="otherFacultyInput" placeholder="Please specify your faculty/course"
+                                maxlength="100" />
+                            <small class="field-hint">Please write the name of your faculty or course</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semester">
+                            <span class="label-icon">📚</span>
+                            Semester
+                        </label>
+                        <select id="semester" required>
+                            <option value="">Select your semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback">
+                            <span class="label-icon">💭</span>
+                            Your Feedback
+                        </label>
+                        <textarea id="feedback" rows="6"
+                            placeholder="Share your suggestions, concerns, or feedback here. Be constructive and specific to help us make meaningful improvements..."
+                            required minlength="10"></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span> characters
+                        </div>
+                    </div>
+
+                    <div class="anonymity-notice">
+                        <span class="notice-icon">🔒</span>
+                        <p>Your submission is completely anonymous. We do not collect any identifying information.</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message">
+                        <span class="error-icon">⚠️</span>
+                        <span id="errorText"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Submit Feedback</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✓</div>
+                <h3>Thank You!</h3>
+                <p>Your feedback has been submitted successfully.</p>
+            </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="adminView" class="view">
+            <div class="admin-header">
+                <h2 class="admin-title">Feedback Dashboard</h2>
+                <div class="admin-controls">
+                    <div class="filter-group">
+                        <label for="filterDepartment">
+                            <span class="filter-icon">🏛️</span>
+                            Filter by Faculty / Course
+                        </label>
+                        <select id="filterDepartment">
+                            <option value="">All Faculties/Courses</option>
+
+                            <optgroup label="Faculty of Engineering & Technology">
+                                <option value="B.Tech Civil Engineering">B.Tech Civil Engineering</option>
+                                <option value="B.Tech Mechanical Engineering">B.Tech Mechanical Engineering</option>
+                                <option value="B.Tech Computer Science & Engineering">B.Tech Computer Science &
+                                    Engineering</option>
+                                <option value="B.Tech CSE (Data Science & AI)">B.Tech CSE (Data Science & AI)</option>
+                                <option value="B.Des (Bachelor of Design)">B.Des (Bachelor of Design)</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Paramedical Science">
+                                <option value="BPT (Physiotherapy)">BPT (Physiotherapy)</option>
+                                <option value="BMLT (Medical Laboratory Technology)">BMLT (Medical Laboratory
+                                    Technology)</option>
+                                <option value="B.Sc. Radiology & Advanced Imaging">B.Sc. Radiology & Advanced Imaging
+                                </option>
+                                <option value="B.Sc. Trauma, Emergency & Disaster Management">B.Sc. Trauma, Emergency &
+                                    Disaster Management</option>
+                                <option value="B.Sc. Operation Theatre Technology">B.Sc. Operation Theatre Technology
+                                </option>
+                                <option value="B.Sc. Dialysis Technology">B.Sc. Dialysis Technology</option>
+                                <option value="B.Sc. Optometry">B.Sc. Optometry</option>
+                                <option value="B.Sc. Critical & Intensive Care Technology">B.Sc. Critical & Intensive
+                                    Care Technology</option>
+                                <option value="MPT (Master of Physiotherapy)">MPT (Master of Physiotherapy)</option>
+                                <option value="M.Sc. Medical Laboratory Technology">M.Sc. Medical Laboratory Technology
+                                </option>
+                                <option value="M.Sc. Emergency & Critical Care">M.Sc. Emergency & Critical Care</option>
+                                <option value="M.Sc. Medical Imaging Technology">M.Sc. Medical Imaging Technology
+                                </option>
+                                <option value="Diploma in Medical Laboratory Technology">Diploma in Medical Laboratory
+                                    Technology</option>
+                                <option value="Diploma in Radio-Imaging Technology">Diploma in Radio-Imaging Technology
+                                </option>
+                                <option value="Diploma in Dialysis Technology">Diploma in Dialysis Technology</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Nursing">
+                                <option value="B.Sc. Nursing">B.Sc. Nursing</option>
+                                <option value="Post Basic B.Sc. Nursing">Post Basic B.Sc. Nursing</option>
+                                <option value="GNM (General Nursing Midwifery)">GNM (General Nursing Midwifery)</option>
+                                <option value="ANM (Auxiliary Nursing Midwifery)">ANM (Auxiliary Nursing Midwifery)
+                                </option>
+                                <option value="M.Sc. Nursing - Obstetrics & Gynaecology">M.Sc. Nursing - Obstetrics &
+                                    Gynaecology</option>
+                                <option value="M.Sc. Nursing - Child Health">M.Sc. Nursing - Child Health</option>
+                                <option value="M.Sc. Nursing - Medical-Surgical">M.Sc. Nursing - Medical-Surgical
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Science">
+                                <option value="B.Sc. Biotechnology">B.Sc. Biotechnology</option>
+                                <option value="B.Sc. Microbiology">B.Sc. Microbiology</option>
+                                <option value="B.Sc. Food, Nutrition & Dietetics">B.Sc. Food, Nutrition & Dietetics
+                                </option>
+                                <option value="B.Sc. Forensic Science">B.Sc. Forensic Science</option>
+                                <option value="M.Sc. Biotechnology">M.Sc. Biotechnology</option>
+                                <option value="M.Sc. Microbiology">M.Sc. Microbiology</option>
+                                <option value="M.Sc. Food, Nutrition & Dietetics">M.Sc. Food, Nutrition & Dietetics
+                                </option>
+                                <option value="M.Sc. Botany">M.Sc. Botany</option>
+                                <option value="M.Sc. Zoology">M.Sc. Zoology</option>
+                                <option value="M.Sc. Physics">M.Sc. Physics</option>
+                                <option value="M.Sc. Chemistry">M.Sc. Chemistry</option>
+                                <option value="M.Sc. Mathematics">M.Sc. Mathematics</option>
+                                <option value="M.Sc. Clinical Psychology">M.Sc. Clinical Psychology</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Pharmaceutical Science">
+                                <option value="B.Pharm">B.Pharm</option>
+                                <option value="Diploma in Pharmacy">Diploma in Pharmacy</option>
+                                <option value="M.Pharm - Quality Assurance">M.Pharm - Quality Assurance</option>
+                                <option value="M.Pharm - Pharmacology">M.Pharm - Pharmacology</option>
+                                <option value="M.Pharm - Pharmaceutics">M.Pharm - Pharmaceutics</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Commerce & Management">
+                                <option value="BBA (Bachelor of Business Administration)">BBA (Bachelor of Business
+                                    Administration)</option>
+                                <option value="MBA (Master of Business Administration)">MBA (Master of Business
+                                    Administration)</option>
+                                <option value="MBA - Healthcare Management">MBA - Healthcare Management</option>
+                                <option value="B.Com">B.Com</option>
+                                <option value="M.Com">M.Com</option>
+                                <option value="BHMCT (Hotel Management & Catering)">BHMCT (Hotel Management & Catering)
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Humanities & Social Science">
+                                <option value="B.A. Psychology">B.A. Psychology</option>
+                                <option value="B.A. Sociology">B.A. Sociology</option>
+                                <option value="B.A. Performing Arts">B.A. Performing Arts</option>
+                                <option value="B.A. (General)">B.A. (General)</option>
+                                <option value="BSW (Bachelor of Social Work)">BSW (Bachelor of Social Work)</option>
+                                <option value="MSW (Master of Social Work)">MSW (Master of Social Work)</option>
+                                <option value="M.A. Applied Psychology">M.A. Applied Psychology</option>
+                                <option value="M.A. Sociology">M.A. Sociology</option>
+                                <option value="M.A. English">M.A. English</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Computer Technology">
+                                <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer
+                                    Applications)</option>
+                                <option value="MCA (Master of Computer Applications)">MCA (Master of Computer
+                                    Applications)</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Agricultural Sciences & Technology">
+                                <option value="B.Sc. (Hons) Agriculture">B.Sc. (Hons) Agriculture</option>
+                            </optgroup>
+
+                            <optgroup label="Faculty of Physiotherapy & Rehabilitation">
+                                <option value="BPT - Physiotherapy & Rehabilitation">BPT - Physiotherapy &
+                                    Rehabilitation</option>
+                                <option value="MPT - Physiotherapy & Rehabilitation">MPT - Physiotherapy &
+                                    Rehabilitation</option>
+                            </optgroup>
+
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterSemester">
+                            <span class="filter-icon">📚</span>
+                            Filter by Semester
+                        </label>
+                        <select id="filterSemester">
+                            <option value="">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalFeedback">0</div>
+                        <div class="stat-label">Total Feedback</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalDepartments">0</div>
+                        <div class="stat-label">Departments</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalSemesters">0</div>
+                        <div class="stat-label">Semesters</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback List -->
+            <div class="feedback-list" id="feedbackList">
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>No Feedback Yet</h3>
+                    <p>Feedback submissions will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
