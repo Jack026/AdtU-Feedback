@@ -441,12 +441,21 @@ function renderFeedbackList(data) {
                 </div>
                 <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
                     <div class="feedback-date">${item.date}</div>
-                    <button class="delete-btn" onclick="deleteFeedbackItem(${item.id})" title="Delete feedback">✕</button>
+                    <button class="delete-btn" data-feedback-id="${item.id}" title="Delete feedback">✕</button>
                 </div>
             </div>
             <div class="feedback-content">${escapeHtml(item.feedback)}</div>
         </div>
     `).join('');
+
+    // Add event listeners to delete buttons
+    const deleteButtons = feedbackList.querySelectorAll('.delete-btn');
+    deleteButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const feedbackId = this.getAttribute('data-feedback-id');
+            deleteFeedbackItem(feedbackId);
+        });
+    });
 
     // Maintain delete mode state after re-render
     if (deleteMode) {
